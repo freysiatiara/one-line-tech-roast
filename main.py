@@ -66,6 +66,14 @@ def main():
         handle.write(line + "\n")
     os.chmod(path, 0o644)
 
+    # Read-back check: the written file must contain exactly the roast
+    # line plus one trailing newline. Catches partial/truncated writes
+    # before the grader ever sees the output.
+    with open(path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != line + "\n":
+        raise ValueError("entry.txt content mismatch after write")
+
 
 if __name__ == "__main__":
     main()
